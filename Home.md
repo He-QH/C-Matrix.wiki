@@ -74,5 +74,72 @@ richTextBox1.AppendText(matrixI.ToMatrixString());//直接输出矩阵
 richTextBox1.AppendText(matrixI.ToString());//在矩阵输出之前会有一段描述
 
 
-MathNet.Numerics.Interpolation还有插值，还没搞懂
+线性拟合Fit.Line()——y=ax + b
+// 示例数据
+double[] x = { 1, 2, 3, 4, 5 };
+double[] y = { 2, 4, 5, 4, 5 };
+var line = Fit.Line(x, y);
+double intercept  = line.Item1;
+double slope = line.Item2;
+Console.WriteLine($"拟合直线方程：y = {Slope}x + {Intercept}");
+a=line.Slope		b=line.Intercept
+
+
+
+
+Fit.Polynomial()多项式拟合——y = a + bx + cx²
+// 示例数据
+double[] x = { 1, 2, 3, 4, 5 };
+double[] y = { 2, 4, 5, 4, 5 };
+var poly = Fit.Polynomial(x, y, 2);
+Console.WriteLine("拟合多项式系数：");
+for (int i = 0; i < poly.Length; i++)
+{
+    Console.WriteLine($"系数 {i}：{poly[i]}");
+}
+a=poly[0]	b=poly[1]	c=poly[2]
+
+
+
+Math.Exp()非线性自定义函数拟合
+
+
+
+
+using MathNet.Numerics.Interpolation;插值
+
+线性插值：通过已知数据拟合直线来估计中间的值
+// 示例数据
+double[] x = { 1, 2, 3, 4, 5 };
+double[] y = { 2, 4, 5, 4, 5 };
+// 创建线性插值器
+var interpolator = new LinearInterpolator(x, y);
+// 插值计算
+double interpolatedValue = interpolator.Interpolate(2.5);
+Console.WriteLine($"x = 2.5 时的插值结果：{interpolatedValue}");
+
+
+
+多项式插值：通过已知数据拟合抛物线或其他高阶曲线来估计中间的值
+// 示例数据
+double[] x = { 1, 2, 3, 4, 5 };
+double[] y = { 2, 4, 5, 4, 5 };
+// 创建多项式插值器
+var interpolator = new PolynomialInterpolator(x, y);
+// 插值计算
+double interpolatedValue = interpolator.Interpolate(2.5);
+Console.WriteLine($"x = 2.5 时的插值结果：{interpolatedValue}");
+
+
+
+样条插值：分段多样式插值，在每个区间内拟合一条简单的曲线，确保整体曲线平滑，然后根据这些曲线来估计中间的值
+// 示例数据
+double[] x = { 1, 2, 3, 4, 5 };
+double[] y = { 2, 4, 5, 4, 5 };
+// 创建样条插值器
+var interpolator = new SplineInterpolator(x, y);
+// 插值计算
+double interpolatedValue = interpolator.Interpolate(2.5);
+Console.WriteLine($"x = 2.5 时的插值结果：{interpolatedValue}");
+
 
